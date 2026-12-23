@@ -2,28 +2,20 @@
 
 int main(int ac, char **av)
 {
-    int i; char x;
-    unsigned char seen[256] = {0};
-    if(ac == 3)
+    int i = 0;
+    int j = 0;
+
+    if (ac == 3)
     {
-        while(av[2][i])
+        while (av[1][i] && av[2][j])
         {
-            x = av[2][i];
-            if(!seen[x])
-            {
-                seen[x] = 1;
+            if (av[1][i] == av[2][j])
                 i++;
-            }
+            j++;
         }
-        i = 0;
-        while(av[1][i])
-        {
-            x = av[1][i];
-            if(seen[x])
-            {
-                write(1, &x, 1);
-                seen[x] = 0;
-            }
-        }
+        if (av[1][i] == '\0')
+            write(1, av[1], i);
     }
+    write(1, "\n", 1);
+    return (0);
 }
